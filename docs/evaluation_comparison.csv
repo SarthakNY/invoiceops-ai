@@ -1,0 +1,21 @@
+﻿file,expected_status,actual_status,status_match,expected_amount,actual_amount,currency,field_mismatches,missing_expected_issue_codes,actual_issue_codes,payment_reason,transaction_id,duration_seconds
+invoice_1001.txt,PAID,PAID,True,5000,5000,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-E8BEC2C6846A43CE855FA1B212A7237B,13.281
+invoice_1002.txt,REJECTED,REJECTED,True,15000,15000,USD,,,DEFAULT_CURRENCY_APPLIED; INSUFFICIENT_STOCK; OVERDUE_INVOICE,"REJECTED: GadgetX: requested 20, available 5.",,11.421
+invoice_1003.txt,REJECTED,REJECTED,True,100000,100000,USD,,,DEFAULT_CURRENCY_APPLIED; MISSING_REQUIRED_FIELD; OUT_OF_STOCK; SUSPICIOUS_PAYMENT_INSTRUCTIONS; UNRESOLVED_DATE,REJECTED: Missing or unresolved field: due_date; FakeItem has no available inventory.,,11.264
+invoice_1004.json,PAID,PAID,True,1890,1890,USD,,,OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-48AF4ED8405D4FBB9B5D7A9093D05031,12.395
+invoice_1004_revised.json,REVIEW_REQUIRED,REVIEW_REQUIRED,True,5940,5940,USD,,,OVERDUE_INVOICE,REVISED_INVOICE: manual reconciliation required.,,13.636
+invoice_1005.json,REJECTED,REJECTED,True,15225,15225,USD,,,INSUFFICIENT_STOCK; OVERDUE_INVOICE,"REJECTED: GadgetX: requested 8, available 5.",,14.55
+invoice_1006.csv,PAID,PAID,True,2750,2750,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-6BB844282FAF4F028922321DD33311F7,12.742
+invoice_1007.csv,REJECTED,REJECTED,True,15525,15525,USD,,,DEFAULT_CURRENCY_APPLIED; INSUFFICIENT_STOCK; OVERDUE_INVOICE; TOTAL_MISMATCH,"REJECTED: Expected 15635.00, received 15525. Difference: -110.00.; WidgetA: requested 20, available 15.; WidgetB: requested 15, available 10.",,16.302
+invoice_1008.txt,REJECTED,REJECTED,True,9900,9900,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE; UNKNOWN_ITEM,REJECTED: Product not found: SuperGizmo; Product not found: MegaSprocket,,13.402
+invoice_1009.json,REJECTED,REJECTED,True,-250,-250,USD,,,FINANCIAL_RECONCILIATION_INCOMPLETE; INVALID_INVOICE_AMOUNT; INVALID_QUANTITY; MISSING_REQUIRED_FIELD,REJECTED: Missing or unresolved field: vendor; Missing or unresolved field: due_date; Quantity must be a positive whole number.; Invoice amount must be positive and within limits.; Cannot calculate subtotal from invalid line items.,,12.592
+invoice_1010.txt,PAID,PAID,True,7185,7185,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-38575DB70EAE4CD28996555461CEB9D0,16.061
+invoice_1011.pdf,PAID,PAID,True,3000,3000,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-BF259865DCF1425B883B852CFC73C287,12.737
+invoice_1011.txt,DUPLICATE,DUPLICATE,True,3000,3000,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Invoice already paid; no additional payment executed.,PAY-BF259865DCF1425B883B852CFC73C287,12.141
+invoice_1012.pdf,PAID,PAID,True,9975,9975,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-6A20C3EF7ADC4D11942ADFB0AB4AA695,15.742
+invoice_1012.txt,DUPLICATE,DUPLICATE,True,9975,9975,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Invoice already paid; no additional payment executed.,PAY-6A20C3EF7ADC4D11942ADFB0AB4AA695,14.55
+invoice_1013.json,REJECTED,REJECTED,True,22562.80,22562.8,USD,,,INSUFFICIENT_STOCK; OVERDUE_INVOICE; TOTAL_MISMATCH,"REJECTED: Expected 22512.80, received 22562.8. Difference: 50.00.; WidgetA: requested 22, available 15.; WidgetB: requested 18, available 10.; GadgetX: requested 9, available 5.",,20.534
+invoice_1013.pdf,REJECTED,REJECTED,True,22562.80,22562.8,USD,,,DEFAULT_CURRENCY_APPLIED; INSUFFICIENT_STOCK; OVERDUE_INVOICE; TOTAL_MISMATCH,"REJECTED: Expected 22512.80, received 22562.8. Difference: 50.00.; WidgetA: requested 22, available 15.; WidgetB: requested 18, available 10.; GadgetX: requested 9, available 5.",,21.826
+invoice_1014.xml,REVIEW_REQUIRED,REVIEW_REQUIRED,True,4125,4125,EUR,,,OVERDUE_INVOICE; UNSUPPORTED_CURRENCY,Payment not authorized: Currency EUR requires review.,,12.122
+invoice_1015.csv,PAID,PAID,True,6500,6500,USD,,,DEFAULT_CURRENCY_APPLIED; OVERDUE_INVOICE,Mock payment recorded successfully.,PAY-FA0AE42E803C48E4B1E746A32491653B,15.415
+invoice_1016.json,REJECTED,REJECTED,True,3233,3233,USD,,,OVERDUE_INVOICE; UNKNOWN_ITEM,REJECTED: Product not found: WidgetC,,14.105

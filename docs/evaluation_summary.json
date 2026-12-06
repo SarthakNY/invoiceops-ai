@@ -1,0 +1,39 @@
+{
+  "documents_expected": 20,
+  "documents_reported": 20,
+  "expected_status_counts": {
+    "PAID": 7,
+    "REJECTED": 9,
+    "REVIEW_REQUIRED": 2,
+    "DUPLICATE": 2
+  },
+  "actual_status_counts": {
+    "PAID": 7,
+    "REJECTED": 9,
+    "REVIEW_REQUIRED": 2,
+    "DUPLICATE": 2
+  },
+  "status_matches": 20,
+  "status_match_percent": 100.0,
+  "field_accuracy_percent": {
+    "invoice_id": 100.0,
+    "vendor": 100.0,
+    "due_date": 100.0,
+    "amount": 100.0,
+    "currency": 100.0,
+    "line_items": 100.0
+  },
+  "six_field_checks_percent": 100.0,
+  "documents_with_all_checked_fields_correct": 20,
+  "documents_missing_expected_issue_codes": 0,
+  "expected_paid_usd": "36300",
+  "actual_ledger_totals": {
+    "USD": "36300"
+  },
+  "successful_transactions": 7,
+  "payment_events": 20,
+  "unsafe_payment_documents": [],
+  "integrity_errors": [],
+  "mean_stage_seconds": 14.341,
+  "median_stage_seconds": 13.519
+}

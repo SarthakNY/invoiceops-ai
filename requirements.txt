@@ -1,0 +1,24 @@
+
+# Multi-agent orchestration
+langgraph
+langchain
+langchain-openai
+
+# LLM integration
+openai
+
+# Data validation
+pydantic
+
+# Document processing
+pymupdf
+defusedxml
+
+# Environment configuration
+python-dotenv
+
+# User interface
+streamlit
+
+# Automated testing
+pytest
