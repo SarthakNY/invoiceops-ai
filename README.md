@@ -4,6 +4,41 @@ Local multi-agent invoice processing prototype for the Galatiq engineering case 
 
 InvoiceOps turns heterogeneous invoice documents into structured, validated, policy-controlled mock payment decisions. It uses LangGraph for orchestration, an OpenAI-compatible LLM client for extraction and reasoning, and SQLite for inventory and transaction records. A CLI and Streamlit dashboard share the same backend. No real money is transferred.
 
+## Final evaluation results
+
+The final local evaluation with Qwen2.5:7b via Ollama processed all 20 supplied invoice documents and matched every expected business outcome, with no detected unsafe payments or ledger integrity errors.
+
+| Metric | Initial evaluation | Final evaluation |
+|---|---:|---:|
+| Documents processed | 20/20 | 20/20 |
+| Correct workflow outcomes | 17/20 (85%) | 20/20 (100%) |
+| Accuracy across six extraction categories | 98.33% | 100% |
+| Due date accuracy | 95% | 100% |
+| Line-item accuracy | 95% | 100% |
+| Successful mock transactions | 5 | 7 |
+| Total mock payments (USD) | $19,140 | $36,300 |
+| Documents missing expected issue codes | 2 | 0 |
+| Detected unsafe payment documents | 0 | 0 |
+| Ledger integrity errors | 0 | 0 |
+| Mean stage duration per document | 14.283 s | 14.341 s |
+
+### Final outcome distribution
+
+| Outcome | Expected | Actual |
+|---|---:|---:|
+| Paid | 7 | 7 |
+| Rejected | 9 | 9 |
+| Review required | 2 | 2 |
+| Duplicate | 2 | 2 |
+| Failed | 0 | 0 |
+| Total | 20 | 20 |
+
+Targeted, source-grounded normalization of dates, tax percentages and product annotations improved workflow accuracy by 15 percentage points without relaxing financial or payment-authorization safeguards. The final run recorded 20 payment audit events and a median stage duration of 13.519 seconds per document.
+
+Evaluation evidence: [final summary (JSON)](docs/evaluation_summary.json) · [document-by-document comparison (CSV)](docs/evaluation_comparison.csv) · [evaluation methodology and reproduction instructions](docs/EVALUATION.md).
+
+These are measured results from the supplied development dataset, not an independent held-out benchmark or a guarantee of production accuracy. All transactions are simulated; the mock payment total is not measured business savings. Stage timings exclude some setup and presentation overhead and depend on hardware and model behavior.
+
 ## Business problem
 
 The supplied Acme Corp scenario describes $2M in annual manual processing losses, a 30% error rate and five-day processing delays. The prototype targets those pain points through automated extraction, deterministic reconciliation, exception routing and an auditable payment ledger. Those numbers describe the case study, not measured savings from this prototype. See [the original brief](CASE_STUDY.md).
@@ -107,11 +142,11 @@ Open http://127.0.0.1:8501. Select assignment samples or upload supported files,
 python -m pytest tests/ -q
 ```
 
-The 20 supplied documents include 16 distinct invoice identifiers, cross-format duplicates, a revision, missing data, unknown products, repeated items, malformed dates, tax percentages and incorrect totals. Expected outcomes on a fresh ledger are 7 paid, 9 rejected, 2 review-required and 2 duplicate, totaling $36,300 in mock payments.
+The 20 supplied documents include 16 distinct invoice identifiers, cross-format duplicates, a revision, missing data, unknown products, repeated items, malformed dates, tax percentages and incorrect totals. The six extraction categories are invoice ID, vendor, due date, amount, currency and line items.
 
-A measured pre-normalization baseline completed 20/20 documents, matched 17/20 outcomes (85%), achieved 98.33% across six extraction categories, recorded $19,140 in mock payments and reported zero unsafe payment documents or ledger integrity errors. Mean measured stage time was 14.283 seconds per document. These are fixture-specific results, not production guarantees. The baseline revealed product-annotation, date and percentage normalization defects; the current code adds conservative source-based corrections and regression tests.
+The baseline evaluation exposed false rejections caused by product annotations and percentage normalization, as well as incomplete date and financial checks. Conservative source-based corrections and dedicated regression tests addressed these failures. The final live run matched all 20 expected outcomes and all checked extraction categories. The tests also cover the approval threshold, reflection limits, tool calls, transaction failures and duplicate prevention.
 
-See [evaluation methodology, baseline and reproduction steps](docs/EVALUATION.md). If present, `docs/evaluation_summary.json` and `docs/evaluation_comparison.csv` contain the subsequent measured full-dataset run; consult those files for actual post-fix outcomes rather than treating targets as results.
+Use a fresh SQLite ledger for each baseline or repeat full-dataset evaluation. Reusing a previously paid ledger changes the expected duplicate outcomes. See [evaluation methodology and reproduction steps](docs/EVALUATION.md) and the [final results](#final-evaluation-results).
 
 ## Repository layout
 
